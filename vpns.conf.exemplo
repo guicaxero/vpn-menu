@@ -1,0 +1,18 @@
+# Opcional — copie para ~/.config/vpn/vpns.conf
+# As VPNs em si você cadastra com "vpn cadastrar" (não aqui).
+# Aqui ficam só ajustes por VPN, pelo nome dela: grupo-ambiente em minúsculas
+# (ex.: grupo Acme + ambiente dev = acme-dev; o "vpn list" mostra o nome de cada uma).
+
+# nome -> "servidor_dns dominio [dominio ...]": DNS aplicado no túnel depois de conectar
+# (o OpenVPN não faz isso sozinho no Linux). Só esses domínios passam pela VPN;
+# o resto continua no DNS normal. Precisa do systemd-resolved (padrão no Ubuntu).
+VPN_DNS=(
+  [acme-dev]="10.0.0.2 dev.acme.example acme.internal"
+  [acme-prod]="10.1.0.2 acme.example acme.internal"
+)
+
+# nome -> opções extras do openvpn.
+# Ex.: se o túnel trava em HTTPS mas o ping passa, costuma ser MTU — baixe o --tun-mtu.
+VPN_OPTS=(
+  [acme-dev]="--tun-mtu 1400"
+)
